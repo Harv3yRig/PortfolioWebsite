@@ -1,0 +1,24 @@
+﻿@using Umbraco.Cms.Core
+@inject IPublishedContentQuery publishedContentQuery
+@{
+    var settingsNode = publishedContentQuery
+               .ContentAtRoot()
+               .OfType<Settings>()
+               .FirstOrDefault();
+
+    var siteTheme = settingsNode != null && settingsNode.SiteTheme ? "dark-mode" : "light-mode";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="~/dist/shared.css" />
+</head>
+<body class="@siteTheme">
+    @await Component.InvokeAsync("PrimaryHeader")
+    @RenderBody()
+</body>
+<script type="module" src="~/dist/main.js"></script>
+</html>

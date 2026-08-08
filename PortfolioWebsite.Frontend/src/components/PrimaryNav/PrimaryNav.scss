@@ -12,6 +12,7 @@
 
 .primary-nav {
     position: fixed;
+    inset: 0;
     height: 0;
     width: 100%;
     padding-inline: 16px;
@@ -20,8 +21,9 @@
     align-items: center;
     transition: height 0.3s ease-in-out, padding-block 0.3s ease-in-out;
     background: var(--secondary-color);
-    color: #fff;
+    color: var(--text-color);
     border-radius: 0 0 24px 24px;
+    z-index: 1000;
 
     &__title {
         margin-block: 16px;
@@ -63,7 +65,7 @@
             position: relative;
             z-index: 1;
             display: inline-block;
-            color: #fff;
+            color: var(--text-color);
             text-decoration: none;
             background: var(--secondary-color);
             border-radius: 8px;

@@ -32,8 +32,8 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ navigationTitle, navLink
     return (
         <nav
             ref={navRef}
-            className={`flex dark-mode primary-nav ${scrolled ? 'primary-nav--scrolled' : ''}`}
-            style={scrolled ? { height: navHeight + 16 } : undefined}
+            className={`flex primary-nav ${scrolled ? 'primary-nav--scrolled' : ''}`}
+            style={scrolled ? { height: navHeight + 48 } : undefined}
         >
             {navigationTitle && (
                 <h1 className="primary-nav__title">{navigationTitle}</h1>

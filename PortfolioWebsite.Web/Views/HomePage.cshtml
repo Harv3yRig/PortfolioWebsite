@@ -1,32 +1,6 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.HomePage>
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
-@inject IWebHostEnvironment WebHostEnvironment
 @{
-    Layout = null;
-    var isDevelopment = WebHostEnvironment.IsDevelopment();
+    Layout = "_layout.cshtml";
 }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
-    @if (!isDevelopment)
-    {
-        <link rel="stylesheet" href="~/dist/main.css" />
-    }
-</head>
-<body>
-    <div id="root"></div>
-    @if (isDevelopment)
-    {
-        <script type="module" src="http://localhost:5173/@@vite/client"></script>
-        <script type="module" src="http://localhost:5173/src/main.jsx"></script>
-    }
-    else
-    {
-        <script type="module" src="~/dist/main.js"></script>
-    }
-</body>
-</html>
+<div id="root"></div>
