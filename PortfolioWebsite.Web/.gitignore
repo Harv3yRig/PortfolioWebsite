@@ -480,3 +480,6 @@ umbraco-package-schema.json
 
 # Media files
 /wwwroot/media/
+
+# Vite build output (built from Frontend/portfolio-website)
+/wwwroot/dist/
