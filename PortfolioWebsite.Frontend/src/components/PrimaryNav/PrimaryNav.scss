@@ -1,0 +1,74 @@
+@property --link-rotation {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes spin {
+    to {
+        --link-rotation: 360deg;
+    }
+}
+
+.primary-nav {
+    position: fixed;
+    height: 0;
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+    align-items: center;
+    transition: height 0.3s ease-in-out, padding-block 0.3s ease-in-out;
+    background: var(--secondary-color);
+    color: #fff;
+    border-radius: 0 0 24px 24px;
+
+    &__title {
+        margin-block: 16px;
+    }
+
+    &__links {
+        list-style: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+
+        li {
+            position: relative;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: -3px;
+                border-radius: 10px;
+                background: conic-gradient(from var(--link-rotation), var(--accent-theme), transparent 60%, var(--accent-theme));
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+                z-index: 0;
+            }
+
+            &:hover::before,
+            &:focus-within::before {
+                opacity: 1;
+                animation: spin 2s linear infinite;
+            }
+
+            &:focus-within a {      
+                outline: 2px solid var(--accent-theme);
+                outline-offset: 2px;
+            }
+        }
+
+        a {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            background: var(--secondary-color);
+            border-radius: 8px;
+            font-size: 20px;
+            padding: 6px 16px;
+        }
+    }
+}
