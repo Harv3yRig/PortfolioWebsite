@@ -1,0 +1,17 @@
+@using System.Text.Json
+@model PrimaryHeader
+@{
+    var props = new
+    {
+        navigationTitle = Model.HeaderTitle,
+        navLinks = Model.HeaderLinks?.Select(link => new
+        {
+            href = link.Url,
+            label = link.Name,
+            target = link.Target
+        })
+    };
+}
+<div id="primary-nav-root" data-component="PrimaryNav">
+    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props))</script>
+</div>

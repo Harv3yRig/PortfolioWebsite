@@ -20,7 +20,7 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 {
 	/// <summary>HomePage</summary>
 	[PublishedModel("homePage")]
-	public partial class HomePage : PublishedContentModel
+	public partial class HomePage : PublishedContentModel, IComponentPicker
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -50,19 +50,11 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
-		/// Github Account
+		/// Components: Control the order the components appear on the page
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.1.0+fb0dc5b")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
-		[ImplementPropertyType("githubAccount")]
-		public virtual global::Umbraco.Cms.Core.Models.Link GithubAccount => this.Value<global::Umbraco.Cms.Core.Models.Link>(_publishedValueFallback, "githubAccount");
-
-		///<summary>
-		/// Linkedin Account
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.1.0+fb0dc5b")]
-		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
-		[ImplementPropertyType("linkedinAccount")]
-		public virtual global::Umbraco.Cms.Core.Models.Link LinkedinAccount => this.Value<global::Umbraco.Cms.Core.Models.Link>(_publishedValueFallback, "linkedinAccount");
+		[ImplementPropertyType("components")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel Components => global::Umbraco.Cms.Web.Common.PublishedModels.ComponentPicker.GetComponents(this, _publishedValueFallback);
 	}
 }
