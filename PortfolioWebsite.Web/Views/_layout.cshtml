@@ -15,10 +15,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
     <link rel="stylesheet" href="~/dist/shared.css" />
+    <link rel="stylesheet" href="~/dist/main.css" />
 </head>
 <body class="@siteTheme">
     @await Component.InvokeAsync("PrimaryHeader")
     @RenderBody()
+    @await Component.InvokeAsync("Footer")
 </body>
 <script type="module" src="~/dist/main.js"></script>
 </html>

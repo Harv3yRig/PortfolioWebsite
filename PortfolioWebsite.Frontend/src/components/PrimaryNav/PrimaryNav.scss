@@ -1,3 +1,5 @@
+@use "../../shared/scss/media-queries" as mq;
+
 @property --link-rotation {
     syntax: "<angle>";
     initial-value: 0deg;
@@ -10,30 +12,133 @@
     }
 }
 
+@keyframes nav-icon-pop {
+    from {
+        transform: scale(0.5) rotate(-45deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
 .primary-nav {
     position: fixed;
     inset: 0;
     height: 0;
+    max-height: 120px;
     width: 100%;
-    padding-inline: 16px;
     box-sizing: border-box;
     overflow: hidden;
     align-items: center;
-    transition: height 0.3s ease-in-out, padding-block 0.3s ease-in-out;
+    transition: height 0.3s ease-in-out, border-radius 0.3s ease-in-out;
     background: var(--secondary-color);
-    color: var(--text-color);
     border-radius: 0 0 24px 24px;
     z-index: 1000;
+
+    &--mobile-open {
+        border-radius: 0 0 0 24px;
+    }
+
+    &--scrolled {
+        overflow: visible;
+    }
+
+    &__inner {
+        width: 100%;
+        gap: 32px;
+        padding-inline: 16px;
+        justify-content: space-between;
+        align-items: center;
+
+        @include mq.media-breakpoint-up('mlg') {
+            justify-content: start;
+        }
+    }
 
     &__title {
         margin-block: 16px;
     }
 
+    &__mobile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border: none;
+        background: none;
+        color: var(--text-color);
+        cursor: pointer;
+
+        &:hover, &:focus-within {
+            color: var(--accent-theme);
+        }
+
+        svg {
+            animation: nav-icon-pop 0.25s ease;
+        }
+
+        @include mq.media-breakpoint-up('mlg') {
+            display: none;
+        }
+    }
+
     &__links {
         list-style: none;
-        width: 100%;
         max-width: 100%;
+        margin: 0;
         padding: 0;
+
+        &--desktop {
+            display: none;
+
+            @include mq.media-breakpoint-up('mlg') {
+                display: flex;
+            }
+        }
+
+        &--mobile {
+            width: fit-content;
+            margin-left: auto;
+            justify-content: end;
+            padding: 24px;
+            background: var(--secondary-color);
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-8px);
+            border-radius: 0 0 24px 24px;
+            transition: max-height 0.3s ease-in-out, opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+
+            &.primary-nav__links--open {
+                max-height: 320px;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            @include mq.media-breakpoint-up('mlg') {
+                display: none;
+            }
+
+            li {
+                opacity: 0;
+                transform: translateY(-6px);
+                transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+            }
+
+            &.primary-nav__links--open li {
+                opacity: 1;
+                transform: translateY(0);
+
+                @for $i from 1 through 6 {
+                    &:nth-child(#{$i}) {
+                        transition-delay: #{$i * 0.05}s;
+                    }
+                }
+            }
+        }
 
         li {
             position: relative;
@@ -45,7 +150,7 @@
                 border-radius: 10px;
                 background: conic-gradient(from var(--link-rotation), var(--accent-theme), transparent 60%, var(--accent-theme));
                 opacity: 0;
-                transition: opacity 0.3s ease-in-out;
+                transition: opacity 0.3s ease-in-out, background 0.3s ease-in-out;
                 z-index: 0;
             }
 
@@ -55,7 +160,7 @@
                 animation: spin 2s linear infinite;
             }
 
-            &:focus-within a {      
+            &:focus-within a {
                 outline: 2px solid var(--accent-theme);
                 outline-offset: 2px;
             }
@@ -65,7 +170,6 @@
             position: relative;
             z-index: 1;
             display: inline-block;
-            color: var(--text-color);
             text-decoration: none;
             background: var(--secondary-color);
             border-radius: 8px;
