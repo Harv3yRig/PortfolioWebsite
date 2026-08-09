@@ -50,12 +50,28 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
+		/// Github
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.1.0+fb0dc5b")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("github")]
+		public virtual global::Umbraco.Cms.Core.Models.Link Github => this.Value<global::Umbraco.Cms.Core.Models.Link>(_publishedValueFallback, "github");
+
+		///<summary>
 		/// Header Title
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.1.0+fb0dc5b")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("headerTitle")]
 		public virtual string HeaderTitle => this.Value<string>(_publishedValueFallback, "headerTitle");
+
+		///<summary>
+		/// Linkedin
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.1.0+fb0dc5b")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("linkedin")]
+		public virtual global::Umbraco.Cms.Core.Models.Link Linkedin => this.Value<global::Umbraco.Cms.Core.Models.Link>(_publishedValueFallback, "linkedin");
 
 		///<summary>
 		/// Links

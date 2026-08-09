@@ -1,0 +1,22 @@
+﻿@using System.Text.Json
+@model Footer
+@{
+    var props = new
+    {
+        linkedin = new
+        {
+            href = Model.Linkedin?.Url,
+            label = Model.Linkedin?.Name,
+            target = Model.Linkedin?.Target
+        },
+        github = new
+        {
+            href = Model.Github?.Url,
+            label = Model.Github?.Name,
+            target = Model.Github?.Target
+        }
+    };
+}
+<div id="footer-root" data-component="Footer">
+    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props))</script>
+</div>

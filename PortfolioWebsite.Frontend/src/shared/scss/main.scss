@@ -1,4 +1,6 @@
-@use "./flex";
-@use "./container";
+@use "./flex.scss";
+@use "./container.scss";
 @use "./themes.scss";
 @use "./fonts.scss";
+@use "./media-queries.scss";
+@use "./layout.scss";

@@ -1,8 +1,6 @@
 import { createRoot } from 'react-dom/client'
 
-const registry = {
-  PrimaryNav: () => import('./components/PrimaryNav/PrimaryNav').then((m) => m.PrimaryNav),
-}
+const registry = {}
 
 export function mountComponents(root = document) {
   root.querySelectorAll('[data-component]').forEach(async (el) => {
