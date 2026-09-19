@@ -20,7 +20,7 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 {
 	/// <summary>HomePage</summary>
 	[PublishedModel("homePage")]
-	public partial class HomePage : PublishedContentModel, IComponentPicker
+	public partial class HomePage : PublishedContentModel, IComponentPicker, IHeroPicker
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -56,5 +56,13 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("components")]
 		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel Components => global::Umbraco.Cms.Web.Common.PublishedModels.ComponentPicker.GetComponents(this, _publishedValueFallback);
+
+		///<summary>
+		/// Hero
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "18.1.0+fb0dc5b")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("hero")]
+		public virtual global::Umbraco.Cms.Core.Models.Blocks.BlockGridModel Hero => global::Umbraco.Cms.Web.Common.PublishedModels.HeroPicker.GetHero(this, _publishedValueFallback);
 	}
 }

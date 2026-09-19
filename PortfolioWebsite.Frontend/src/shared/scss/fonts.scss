@@ -1,3 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Satisfy&display=swap");
+
 :root {
     font-family: "josefin-sans", sans-serif;
+}
+
+h1 {
+    font-size: clamp(4rem, 4rem + 8vw, 14rem);
+}
+
+h2 {
+    font-size: clamp(2.25rem, 1.75rem + 2.5vw, 4rem);
+}
+
+h3 {
+    font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+}
+
+h4 {
+    font-size: clamp(1.375rem, 1.25rem + 0.75vw, 2rem);
+}
+
+h5 {
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+}
+
+h6 {
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+}
+
+p {
+    font-size: clamp(1rem, 1rem + 0.1vw, 1.25rem);
+}
+
+@mixin LineClamp($lines: 3) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
