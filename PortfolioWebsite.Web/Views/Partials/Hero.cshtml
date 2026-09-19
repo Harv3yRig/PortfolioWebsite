@@ -1,0 +1,9 @@
+@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Extensions
+@model BlockGridModel
+@{
+    if (Model?.Any() != true)
+        return;
+    var hero = Model.FirstOrDefault()?.Content;
+}
+@await Component.InvokeAsync(hero?.ContentType.Alias.ToFirstUpperInvariant(), new { model = hero })

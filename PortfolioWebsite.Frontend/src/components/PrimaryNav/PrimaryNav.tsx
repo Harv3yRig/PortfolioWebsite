@@ -32,7 +32,7 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ navigationTitle, navLink
         >
             <div ref={navRef} className="flex primary-nav__inner">
                 {navigationTitle && (
-                    <h1 className="primary-nav__title">{navigationTitle}</h1>
+                    <h4 className="primary-nav__title">{navigationTitle}</h4>
                 )}
                 <ul className="flex flex--space-between primary-nav__links primary-nav__links--desktop">
                     {navLinks.map((link, index) => (

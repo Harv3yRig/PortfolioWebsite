@@ -1,6 +1,8 @@
 import { createRoot } from 'react-dom/client'
 
-const registry = {}
+const registry = {
+  ScrollingHero: () => import('./components/ScrollingHero/ScrollingHero').then((m) => m.ScrollingHero),
+}
 
 export function mountComponents(root = document) {
   root.querySelectorAll('[data-component]').forEach(async (el) => {

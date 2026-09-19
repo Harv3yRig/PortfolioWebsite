@@ -1,0 +1,17 @@
+﻿@using System.Text.Json
+@model ScrollingHero
+@{
+    var props = new
+    {
+        text = Model.Text,
+        background = new
+        {
+            src = Model.BackgroundImageVideo?.Url(),
+            alt = Model.BackgroundImageVideo?.Name
+        },
+        mediaType = Model.BackgroundImageVideo?.ContentType.Alias
+    };
+}
+<div id="scrolling-hero-root" data-component="ScrollingHero">
+    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props))</script>
+</div>

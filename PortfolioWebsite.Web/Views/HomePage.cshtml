@@ -2,5 +2,16 @@
 @using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
 @{
     Layout = "_layout.cshtml";
+    var firstComponent = Model.Components?.FirstOrDefault();
 }
-<div id="root"></div>
+
+@if (Model.Hero != null)
+{
+    <div class="hero-wrapper">
+        @await Html.PartialAsync("Hero", Model.Hero)
+        @if (firstComponent != null)
+        {
+            @await Html.PartialAsync(firstComponent.Content.ContentType.Alias, firstComponent)
+        }
+    </div>
+}
