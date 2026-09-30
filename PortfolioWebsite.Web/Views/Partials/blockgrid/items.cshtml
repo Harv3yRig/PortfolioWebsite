@@ -1,4 +1,5 @@
 ﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IEnumerable<BlockGridItem>>
 @{
     if (Model?.Any() != true) { return; }
@@ -17,17 +18,17 @@
             data-row-span="@item.RowSpan"
             style=" --umb-block-grid--item-column-span: @item.ColumnSpan; --umb-block-grid--item-row-span: @item.RowSpan; ">
             @{
-                var partialViewName = "blockgrid/Components/" + item.Content.ContentType.Alias;
+                var componentName = item.Content.ContentType.Alias.ToFirstUpperInvariant();
                 try
                 {
-                    @await Html.PartialAsync(partialViewName, item)
+                    @await Component.InvokeAsync(componentName, new { model = item.Content })
                 }
                 catch (InvalidOperationException)
                 {
                     <p>
                         <strong>Could not render component of type: @(item.Content.ContentType.Alias)</strong>
                         <br/>
-                        This likely happened because the partial view <em>@partialViewName</em> could not be found.
+                        This likely happened because no view component named <em>@componentName</em> could be found.
                     </p>
                 }
             }

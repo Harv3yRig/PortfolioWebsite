@@ -1,20 +1,12 @@
 ﻿@using System.Text.Json
+@using PortfolioWebsite.Core.Helpers
 @model Footer
 @{
     var props = new
     {
-        linkedin = new
-        {
-            href = Model.Linkedin?.Url,
-            label = Model.Linkedin?.Name,
-            target = Model.Linkedin?.Target
-        },
-        github = new
-        {
-            href = Model.Github?.Url,
-            label = Model.Github?.Name,
-            target = Model.Github?.Target
-        }
+        linkedin = SerializationHelper.SerializeLink(Model.Linkedin),
+        github = SerializationHelper.SerializeLink(Model.Github)
+    };
     };
 }
 <div id="footer-root" data-component="Footer">

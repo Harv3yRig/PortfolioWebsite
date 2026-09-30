@@ -1,15 +1,11 @@
 ﻿@using System.Text.Json
+@using PortfolioWebsite.Core.Helpers
 @model ScrollingHero
 @{
     var props = new
     {
         text = Model.Text,
-        background = new
-        {
-            src = Model.BackgroundImageVideo?.Url(),
-            alt = Model.BackgroundImageVideo?.Name
-        },
-        mediaType = Model.BackgroundImageVideo?.ContentType.Alias
+        background = SerializationHelper.SerializeImage(Model.BackgroundImageVideo),
     };
 }
 <div id="scrolling-hero-root" data-component="ScrollingHero">

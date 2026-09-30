@@ -1,15 +1,21 @@
 import React, { useEffect, useRef } from "react";
+import { ImageVideoProps } from "../../shared/ts/SharedInterfaces";
+import { useIsScrolled } from "../../shared/ts/IsScrolled";
 import "./ScrollingHero.scss";
 
 export interface HeroProps {
     text: string,
-    background: { src: string, alt: string}
-    mediaType: "umbracoMediaVideo" | "Image" | "Svg"
+    background: ImageVideoProps,
 }
 
-export const ScrollingHero: React.FC<HeroProps> = ({ text, background, mediaType }) => {
+export const ScrollingHero: React.FC<HeroProps> = ({ text, background }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const pinRef = useRef<HTMLDivElement>(null);
+    const complete = useIsScrolled();
+
+    useEffect(() => {
+        pinRef.current?.classList.toggle("hero__pin--complete", complete);
+    }, [complete]);
 
     useEffect(() => {
         let ticking = false;
@@ -22,13 +28,12 @@ export const ScrollingHero: React.FC<HeroProps> = ({ text, background, mediaType
             if (!scrollEl || !pinEl) return;
 
             const scrollableHeight = scrollEl.offsetHeight - window.innerHeight;
-            const scrolled = -scrollEl.getBoundingClientRect().top;
+            const scrolledPx = -scrollEl.getBoundingClientRect().top;
             const progress = scrollableHeight > 0
-                ? Math.min(1, Math.max(0, scrolled / scrollableHeight))
+                ? Math.min(1, Math.max(0, scrolledPx / scrollableHeight))
                 : 0;
 
             pinEl.style.setProperty("--hero-progress", progress.toString());
-            pinEl.classList.toggle("hero__pin--complete", progress >= 1);
         };
 
         const onScroll = () => {
@@ -52,7 +57,7 @@ export const ScrollingHero: React.FC<HeroProps> = ({ text, background, mediaType
         <div className="hero" ref={scrollRef}>
             <div className="hero__pin" ref={pinRef}>
                 <div className="hero__background">
-                    {mediaType === "umbracoMediaVideo" ? (
+                    {background.isVideo ? (
                         <video
                             width="100%"
                             height="100%"
