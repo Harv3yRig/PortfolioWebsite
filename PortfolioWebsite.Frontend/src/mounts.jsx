@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 
 const registry = {
   ScrollingHero: () => import('./components/ScrollingHero/ScrollingHero').then((m) => m.ScrollingHero),
+  MediaWithText: () => import('./components/MediaWithText/MediaWithText').then((m) => m.MediaWithText),
 }
 
 export function mountComponents(root = document) {

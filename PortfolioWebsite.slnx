@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PortfolioWebsite.Core/PortfolioWebsite.Core.csproj" />
+  <Project Path="PortfolioWebsite.Web/PortfolioWebsite.csproj" />
+</Solution>

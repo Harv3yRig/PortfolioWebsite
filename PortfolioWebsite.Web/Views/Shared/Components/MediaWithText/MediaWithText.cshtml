@@ -1,0 +1,15 @@
+﻿@using System.Text.Json
+@using PortfolioWebsite.Core.Helpers
+@model MediaWithText
+@{
+    var props = new
+    {
+        image = SerializationHelper.SerializeImage(Model.Image),
+        title = Model.Title,
+        description = Model.Description?.ToString(),
+        isReversed = Model.ImagePosition
+    };
+}
+<div id="media-with-text-root" data-component="MediaWithText">
+    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props))</script>
+</div>

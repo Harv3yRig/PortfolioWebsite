@@ -9,6 +9,7 @@
     width: 100%;
     align-items: center;    overflow: hidden;
     transition: height 0.3s ease-in-out, padding-block 0.3s ease-in-out;
+    z-index: 1000;
 
     @include media-breakpoint-up("mlg") {
         max-height: 64px;

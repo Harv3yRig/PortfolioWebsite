@@ -23,6 +23,10 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ navigationTitle, navLink
         }
     }, [navigationTitle, navLinks, navState.mobileMenuOpen]);
 
+    useEffect(() => {
+        document.documentElement.style.setProperty('--primary-nav-height', `${scrolled ? navState.navHeight : 0}px`);
+    }, [scrolled, navState.navHeight]);
+
     const closeMobileMenu = () => setNavState(prev => ({ ...prev, mobileMenuOpen: false }));
 
     return (

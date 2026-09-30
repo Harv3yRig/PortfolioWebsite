@@ -11,7 +11,7 @@ const meta = {
     },
     argTypes: {
         text: { control: "text" },
-        mediaType: { control: "select", options: ["Video", "Image", "Svg"] }
+        background: { control: "object" }
     },
     decorators: [
         (Story) => (
@@ -32,7 +32,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
         text: "Welcome",
-        background: { src: heroVideo, alt: "Hero background video" },
-        mediaType: "umbracoMediaVideo"
+        background: { src: heroVideo, alt: "Hero background video", isVideo: true }
     }
 };

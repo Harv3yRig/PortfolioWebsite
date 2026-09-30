@@ -1,15 +1,11 @@
 @using System.Text.Json
+@using PortfolioWebsite.Core.Helpers
 @model PrimaryHeader
 @{
     var props = new
     {
         navigationTitle = Model.HeaderTitle,
-        navLinks = Model.HeaderLinks?.Select(link => new
-        {
-            href = link.Url,
-            label = link.Name,
-            target = link.Target
-        })
+        navLinks = Model.HeaderLinks?.Select(link => SerializationHelper.SerializeLink(link))
     };
 }
 <div id="primary-nav-root" data-component="PrimaryNav">
