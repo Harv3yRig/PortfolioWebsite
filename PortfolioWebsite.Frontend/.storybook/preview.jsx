@@ -2,6 +2,12 @@ import '../src/shared/scss/main.scss';
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
+  decorators: [
+    (Story) => {
+      document.body.classList.add('light-mode');
+      return <Story />;
+    },
+  ],
   parameters: {
     controls: {
       matchers: {
