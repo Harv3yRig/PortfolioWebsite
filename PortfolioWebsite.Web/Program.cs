@@ -1,5 +1,8 @@
+using PortfolioWebsite;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddPortfolioServices(builder.Configuration);
 
 builder.CreateUmbracoBuilder()
     .AddBackOffice()
@@ -8,7 +11,6 @@ builder.CreateUmbracoBuilder()
     .Build();
 
 WebApplication app = builder.Build();
-
 
 await app.BootUmbracoAsync();
 

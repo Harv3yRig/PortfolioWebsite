@@ -1,28 +1,5 @@
 @use "../../shared/scss/media-queries" as mq;
-
-@property --link-rotation {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
-@keyframes spin {
-    to {
-        --link-rotation: 360deg;
-    }
-}
-
-@keyframes nav-icon-pop {
-    from {
-        transform: scale(0.5) rotate(-45deg);
-        opacity: 0;
-    }
-
-    to {
-        transform: scale(1) rotate(0);
-        opacity: 1;
-    }
-}
+@use "../../shared/scss/animations.scss" as ani;
 
 .primary-nav {
     position: fixed;
@@ -132,39 +109,11 @@
             &.primary-nav__links--open li {
                 opacity: 1;
                 transform: translateY(0);
-
-                @for $i from 1 through 6 {
-                    &:nth-child(#{$i}) {
-                        transition-delay: #{$i * 0.05}s;
-                    }
-                }
             }
         }
 
         li {
-            position: relative;
-
-            &::before {
-                content: "";
-                position: absolute;
-                inset: -3px;
-                border-radius: 10px;
-                background: conic-gradient(from var(--link-rotation), var(--accent-theme), transparent 60%, var(--accent-theme));
-                opacity: 0;
-                transition: opacity 0.3s ease-in-out, background 0.3s ease-in-out;
-                z-index: 0;
-            }
-
-            &:hover::before,
-            &:focus-within::before {
-                opacity: 1;
-                animation: spin 2s linear infinite;
-            }
-
-            &:focus-within a {
-                outline: 2px solid var(--accent-theme);
-                outline-offset: 2px;
-            }
+            @include ani.animated-link;
         }
 
         a {

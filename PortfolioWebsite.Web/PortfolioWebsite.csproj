@@ -40,6 +40,7 @@
   <PropertyGroup>
     <!-- Razor files are needed for the backoffice to work correctly -->
     <CopyRazorGenerateFilesToPublishDirectory>true</CopyRazorGenerateFilesToPublishDirectory>
+    <UserSecretsId>a0f78d9a-8f2e-4427-b2a3-78e23729c81a</UserSecretsId>
   </PropertyGroup>
 
 
