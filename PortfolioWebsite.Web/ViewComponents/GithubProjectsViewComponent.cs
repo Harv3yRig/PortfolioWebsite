@@ -22,7 +22,7 @@ namespace PortfolioWebsite.ViewComponents
             model.Projects = projectsFolder? //only takes 2 for inital load, rest will come from API request
                 .Children()
                 .OfType<GithubProject>()
-                .Take(2)
+                .Take(3)
                 .Select(project => new ProjectViewModel
                 {
                     Title = project.Title ?? string.Empty,

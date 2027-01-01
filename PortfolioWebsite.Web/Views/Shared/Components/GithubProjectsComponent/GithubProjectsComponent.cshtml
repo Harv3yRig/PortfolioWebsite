@@ -7,13 +7,7 @@
         type = Model.Type?.ToLowerInvariant(),
         title = Model.Title.ToString(),
         description = Model.Description?.ToString(),
-        slides = Model.Projects.Select(project => new
-        {
-            name = project.Title,
-            description = project.Description,
-            image = SerializationHelper.SerializeImage(project.Image),
-            url = SerializationHelper.SerializeLink(project.Url)
-        })
+        slides = Model.Projects.Select(SerializationHelper.SerializeProject)
     };
 }
 <div id="github-projects-root" data-component="GithubProjects">
