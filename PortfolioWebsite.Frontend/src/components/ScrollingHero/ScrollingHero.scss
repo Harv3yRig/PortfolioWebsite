@@ -20,7 +20,6 @@
         z-index: 1;
         --hero-progress: 0;
         --hero-mask-radius: calc(var(--hero-progress) * var(--hero-progress) * 85vmax);
-
         mask-image: radial-gradient(circle at 50% 50%, transparent var(--hero-mask-radius), #000 calc(var(--hero-mask-radius) + 1px));
         -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hero-mask-radius), #000 calc(var(--hero-mask-radius) + 1px));
 
@@ -72,6 +71,7 @@
 
     &-wrapper {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
 
         >* {
             grid-area: 1/1;
@@ -92,6 +92,7 @@
                 height: auto;
                 width: auto;
                 margin-top: -100dvh;
+                padding-bottom: 64px;
             }
         }
     }

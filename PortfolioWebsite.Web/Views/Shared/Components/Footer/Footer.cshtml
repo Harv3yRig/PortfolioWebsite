@@ -7,8 +7,7 @@
         linkedin = SerializationHelper.SerializeLink(Model.Linkedin),
         github = SerializationHelper.SerializeLink(Model.Github)
     };
-    };
 }
 <div id="footer-root" data-component="Footer">
-    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props))</script>
+    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props, JsonSerializerOptionsProvider.Options))</script>
 </div>

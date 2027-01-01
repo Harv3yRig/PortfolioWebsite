@@ -11,5 +11,5 @@
     };
 }
 <div id="media-with-text-root" data-component="MediaWithText">
-    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props))</script>
+    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props, JsonSerializerOptionsProvider.Options))</script>
 </div>

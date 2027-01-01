@@ -1,4 +1,5 @@
-﻿using Umbraco.Cms.Core.Models;
+﻿using PortfolioWebsite.Core.ViewModels;
+using Umbraco.Cms.Core.Models;
 
 namespace PortfolioWebsite.Core.Helpers
 {
@@ -31,6 +32,19 @@ namespace PortfolioWebsite.Core.Helpers
                 href = link?.Url,
                 text = link?.Name,
                 target = link?.Target
+            };
+        }
+
+        // Shape expected by the CarouselSlide React component. Used by both the
+        // GithubProjects view (initial render) and /getProjects (full list).
+        public static object SerializeProject(ProjectViewModel project)
+        {
+            return new
+            {
+                name = project.Title,
+                description = project.Description,
+                image = SerializeImage(project.Image),
+                url = SerializeLink(project.Url)
             };
         }
     }

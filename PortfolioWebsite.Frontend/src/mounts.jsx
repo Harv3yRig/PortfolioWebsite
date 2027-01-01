@@ -4,6 +4,7 @@ const registry = {
   ScrollingHero: () => import('./components/ScrollingHero/ScrollingHero').then((m) => m.ScrollingHero),
   MediaWithText: () => import('./components/MediaWithText/MediaWithText').then((m) => m.MediaWithText),
   Form: () => import('./components/Form/Form').then((m) => m.Form),
+  GithubProjects: () => import('./components/GithubProjects/GithubProjects').then((m) => m.GithubProjects),
 }
 
 export function mountComponents(root = document) {

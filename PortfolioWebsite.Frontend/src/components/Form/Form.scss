@@ -4,7 +4,8 @@
     align-items: stretch;
 
     >* {
-        flex: 1
+        flex: 1;
+        min-width: 0;
     }
 
     &__image {
@@ -79,9 +80,6 @@
         }
 
         button {
-            width: fit-content;
-            background: none;
-            cursor: pointer;
             border-radius: 8px;
             border: 1px solid var(--inverse-background-color);
             color: var(--text-color);
