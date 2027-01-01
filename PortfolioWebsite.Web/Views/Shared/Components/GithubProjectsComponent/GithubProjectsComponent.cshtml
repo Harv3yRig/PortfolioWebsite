@@ -1,0 +1,21 @@
+﻿@using System.Text.Json
+@using PortfolioWebsite.Core.Helpers
+@model GithubProjectsComponent
+@{
+    var props = new
+    {
+        type = Model.Type?.ToLowerInvariant(),
+        title = Model.Title.ToString(),
+        description = Model.Description?.ToString(),
+        slides = Model.Projects.Select(project => new
+        {
+            name = project.Title,
+            description = project.Description,
+            image = SerializationHelper.SerializeImage(project.Image),
+            url = SerializationHelper.SerializeLink(project.Url)
+        })
+    };
+}
+<div id="github-projects-root" data-component="GithubProjects">
+    <script type="application/json">@Html.Raw(JsonSerializer.Serialize(props, JsonSerializerOptionsProvider.Options))</script>
+</div>

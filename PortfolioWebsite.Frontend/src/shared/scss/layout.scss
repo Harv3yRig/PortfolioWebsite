@@ -1,5 +1,7 @@
 * {
     box-sizing: border-box;
+    padding: 0;
+    margin: 0;
     transition: color 0.3s ease-in-out, background 0.3s ease-in-out;
 }
 
@@ -11,4 +13,11 @@ body {
 a {
     color: var(--text-color);
     text-decoration: none;
+}
+
+button {
+    width: fit-content;
+    background: none;
+    border: none;
+    cursor: pointer;
 }

@@ -16,7 +16,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-icons": "^5.7.0",
-    "scss": "^0.2.4"
+    "scss": "^0.2.4",
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",

@@ -1,0 +1,37 @@
+@use "../../shared/scss/animations.scss" as ani;
+
+.carousel-slide {
+    background-color: var(--white);
+    color: var(--black);
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    min-height: 380px;
+    border-radius: 4px 24px 24px 4px;
+    height: 100%;
+
+    &__image {
+        flex: 2;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    &__content {
+        flex: 1;
+        padding: 0 1rem .5rem;
+
+        &-link {
+            display: inline-block;
+            padding: 8px;
+            color: var(--black);
+            @include ani.animated-link;
+
+            span {
+                position: relative;
+                background: var(--white);
+                border-radius: 8px;
+                padding: 8px;
+                z-index: 1;
+            }
+        }
+    }
+}

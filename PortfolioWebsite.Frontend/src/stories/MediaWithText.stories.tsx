@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-
 import { MediaWithText } from '../components/MediaWithText/MediaWithText';
 import heroImage from '../assets/hero.png';
 
